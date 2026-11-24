@@ -80,12 +80,34 @@
     padding-left:.42em;
   }
 
+  .eyebrow2{
+    /*font-size:clamp(.62rem,2.4vw,.72rem);
+    letter-spacing:.42em;
+    text-transform:uppercase;
+    color:var(--muted);
+    font-weight:500;
+    margin-top:16px;
+    margin-bottom:26px;
+    padding-left:.42em;*/
+
+    margin-top:1px;
+    margin-bottom:36px;
+    font-size:clamp(.46rem,2.2vw,.48rem);
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+
   /* signature: two stars, two warm hues, breathing toward each other */
   .pair{
     position:relative;
     width:min(78vw,300px);
-    height:64px;
-    margin:0 auto 30px;
+    /*height:64px;
+    margin:0 auto 30px;*/
+    /* modified for transatlantic note */
+    height:40px;
+    margin:0 auto 2px;
+
   }
   .pair .line{
     position:absolute;
@@ -99,7 +121,8 @@
   .star{
     position:absolute;
     top:50%;
-    width:11px;height:11px;border-radius:50%;
+    /* width:11px;height:11px;border-radius:50%; */
+    width:13px;height:13px;border-radius:50%; 
     transform:translateY(-50%);
     transition:left 2.4s cubic-bezier(.5,0,.2,1), box-shadow 1.4s ease;
   }
@@ -108,12 +131,26 @@
     background:var(--amber);
     box-shadow:0 0 10px 2px rgba(242,192,120,.7), 0 0 26px 6px rgba(242,192,120,.32);
     animation:breatheA 6.5s ease-in-out infinite;
+    /* to make into a heart */
+    clip-path: shape(
+      from 50% 91%,
+      line to 90% 50%,
+      arc to 50% 9% of 1%,
+      arc to 10% 50% of 1%
+    );
   }
   .star.b{
     left:76%;
     background:var(--rose);
     box-shadow:0 0 10px 2px rgba(233,154,160,.7), 0 0 26px 6px rgba(233,154,160,.32);
     animation:breatheB 6.5s ease-in-out infinite;
+    /* to make into a heart */
+    clip-path: shape(
+      from 50% 91%,
+      line to 90% 50%,
+      arc to 50% 9% of 1%,
+      arc to 10% 50% of 1%
+    );
   }
   @keyframes breatheA{
     0%,100%{transform:translateY(-50%) translateX(0)}
@@ -217,6 +254,8 @@
       <span class="star b"></span>
     </div>
 
+    <div class="eyebrow2">* transatlantic besito express *</div>
+
     <div class="clock" id="clock" role="timer" aria-live="polite">
       <div class="unit"><div class="num" id="d">00</div><div class="lab">days</div></div>
       <div class="unit"><div class="num" id="h">00</div><div class="lab">hours</div></div>
@@ -224,14 +263,14 @@
       <div class="unit"><div class="num" id="s">00</div><div class="lab">seconds</div></div>
     </div>
 
-    <div class="when" id="when">Wednesday, October 28 · 6:29 PM</div>
+    <div class="when" id="when">Sunday, November 29 · 5:50 AM</div>
     <div class="where">New York time</div>
   </main>
 
 <script>
   // The exact moment, pinned to New York (EDT, −04:00).
   // Stored as an absolute instant, so the countdown is correct in any timezone.
-  const TARGET = new Date('2026-10-28T18:29:00-04:00').getTime();
+  const TARGET = new Date('2026-11-29T05:50:00-04:00').getTime();
 
   const elD = document.getElementById('d');
   const elH = document.getElementById('h');
@@ -245,8 +284,8 @@
     reunited = true;
     document.body.classList.add('reunited');
     document.getElementById('clock').style.display = 'none';
-    document.getElementById('when').textContent = "Bienvenida, mi querida alcachofa";
-    document.querySelector('.where').textContent = "Non vedo l'ora di abbracciarti ♡";
+    document.getElementById('when').textContent = "Tras vivir la aventura de tu vida, bienvenida a casa!";
+    document.querySelector('.where').textContent = "the very best delivery from the transatlantic express is you ♡";
     const b = document.getElementById('bloom');
     b.classList.add('go');
   }
