@@ -254,7 +254,7 @@
       <span class="star b"></span>
     </div>
 
-    <div class="eyebrow2">* transatlantic besito express *</div>
+    <div class="eyebrow2">* transcontinental besito express *</div>
 
     <div class="clock" id="clock" role="timer" aria-live="polite">
       <div class="unit"><div class="num" id="d">00</div><div class="lab">days</div></div>
@@ -263,14 +263,14 @@
       <div class="unit"><div class="num" id="s">00</div><div class="lab">seconds</div></div>
     </div>
 
-    <div class="when" id="when">Sunday, November 29 · 5:50 AM</div>
+    <div class="when" id="when">Saturday, December 12 · 12:30 AM</div>
     <div class="where">New York time</div>
   </main>
 
 <script>
-  // The exact moment, pinned to New York (EDT, −04:00).
+  // The exact moment, pinned to New York. For EDT: −04:00, for EST: -05:00 (curr EST).
   // Stored as an absolute instant, so the countdown is correct in any timezone.
-  const TARGET = new Date('2026-11-29T05:50:00-04:00').getTime();
+  const TARGET = new Date('2026-12-12T00:30:00-05:00').getTime();
 
   const elD = document.getElementById('d');
   const elH = document.getElementById('h');
@@ -284,8 +284,8 @@
     reunited = true;
     document.body.classList.add('reunited');
     document.getElementById('clock').style.display = 'none';
-    document.getElementById('when').textContent = "Tras vivir la aventura de tu vida, bienvenida a casa!";
-    document.querySelector('.where').textContent = "the very best delivery from the transatlantic express is you ♡";
+    document.getElementById('when').textContent = "welcome back :)";
+    document.querySelector('.where').textContent = "this city is better with you ♡";
     const b = document.getElementById('bloom');
     b.classList.add('go');
   }
